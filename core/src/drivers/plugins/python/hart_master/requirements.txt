@@ -1,0 +1,6 @@
+# HART-IP Master Plugin
+# Core plugin uses only Python standard library (socket, struct, threading, time, json)
+# No external runtime dependencies required
+
+# Testing
+pytest>=7.0

@@ -1,0 +1,58 @@
+[
+  {
+    "name": "example_hart_device",
+    "protocol": "HART_IP",
+    "config": {
+      "host": "127.0.0.1",
+      "port": 5094,
+      "transport": "udp",
+      "timeout_ms": 2000,
+      "io_points": [
+        {
+          "name": "primary_variable",
+          "hart_command": 1,
+          "direction": "read",
+          "response_offset": 1,
+          "response_data_type": "float32",
+          "response_data_length": 4,
+          "iec_location": "%ID100",
+          "length": 1,
+          "cycle_time_ms": 500
+        },
+        {
+          "name": "pv_units_code",
+          "hart_command": 1,
+          "direction": "read",
+          "response_offset": 0,
+          "response_data_type": "uint8",
+          "response_data_length": 1,
+          "iec_location": "%IB200",
+          "length": 1,
+          "cycle_time_ms": 5000
+        },
+        {
+          "name": "loop_current",
+          "hart_command": 2,
+          "direction": "read",
+          "response_offset": 0,
+          "response_data_type": "float32",
+          "response_data_length": 4,
+          "iec_location": "%ID101",
+          "length": 1,
+          "cycle_time_ms": 1000
+        },
+        {
+          "name": "write_setpoint",
+          "hart_command": 79,
+          "direction": "write",
+          "response_offset": 2,
+          "response_data_type": "float32",
+          "response_data_length": 4,
+          "iec_location": "%QD100",
+          "length": 1,
+          "cycle_time_ms": 1000
+        }
+      ]
+    }
+  }
+]
